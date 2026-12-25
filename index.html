@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colindă AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Colindă AI">
+        <span class="brand-mark">✦</span>
+        <span>Colindă AI</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navigare principală">
+        <button class="nav-tab active" data-view="create">Creează</button>
+        <button class="nav-tab" data-view="remix">Remix</button>
+        <button class="nav-tab" data-view="library">Biblioteca mea</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="view active" id="create-view">
+        <div class="hero">
+          <span class="eyebrow">STUDIO DE COLINDE</span>
+          <h1>Creează o colindă după inima ta</h1>
+          <p>Descrie atmosfera, iar AI-ul va transforma ideea în versuri și muzică de Crăciun.</p>
+        </div>
+
+        <form class="generator-card" id="generator-form">
+          <div class="field">
+            <label for="description">Descriere</label>
+            <textarea id="description" maxlength="500" placeholder="Ex: o colindă caldă pentru bunici, cu dor de acasă și lumină în casă..." required></textarea>
+            <span class="char-count"><b id="char-count">0</b>/500</span>
+          </div>
+
+          <div class="options">
+            <label class="select-field">Tip
+              <select id="type">
+                <option value="colinda">Colindă tradițională</option>
+                <option value="uratura">Urătură veselă</option>
+                <option value="semănătoare">Semănătoare</option>
+                <option value="cantec">Cântec modern</option>
+              </select>
+            </label>
+            <label class="select-field">Stil
+              <select id="style">
+                <option value="traditional">Tradițional</option>
+                <option value="folk">Folk</option>
+                <option value="pop">Pop</option>
+                <option value="acustic">Acustic</option>
+              </select>
+            </label>
+            <label class="select-field">Ton
+              <select id="tone">
+                <option value="cald">Cald și festiv</option>
+                <option value="melancolic">Melancolic</option>
+                <option value="jovial">Vesel și jovial</option>
+                <option value="sacr">Sacru</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="generate-button" type="submit">
+            <span class="sparkle">✦</span>
+            <span>Generează cântecul</span>
+          </button>
+        </form>
+
+        <section class="result hidden" id="result" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <span class="result-kicker">Rezultatul tău</span>
+              <h2 id="song-title"></h2>
+            </div>
+            <button class="icon-button" id="copy-button" title="Copiază versurile" aria-label="Copiază versurile">⧉</button>
+          </div>
+          <div class="player">
+            <button class="play-button" id="play-button" aria-label="Redă demonstrativ">▶</button>
+            <div class="track">
+              <div class="track-meta"><b id="track-title"></b><span id="track-style"></span></div>
+              <div class="progress"><span id="progress-fill"></span></div>
+            </div>
+            <span class="duration" id="duration">0:00</span>
+          </div>
+          <article class="lyrics" id="lyrics"></article>
+          <div class="result-actions">
+            <button class="secondary-button" id="save-button">☆ Salvează</button>
+            <button class="remix-button" id="open-remix-button">Remixează <span>→</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="remix-view">
+        <div class="hero compact">
+          <span class="eyebrow">STUDIO DE REMIX</span>
+          <h1>Transformă o melodie</h1>
+          <p>Pune versurile tale și alege o direcție nouă pentru armonie și ritm.</p>
+        </div>
+        <form class="generator-card" id="remix-form">
+          <div class="field">
+            <label for="remix-lyrics">Versuri</label>
+            <textarea id="remix-lyrics" maxlength="1200" placeholder="Lipește aici versurile pe care vrei să le remixezi..." required></textarea>
+          </div>
+          <div class="options">
+            <label class="select-field">Gen remix
+              <select id="remix-style">
+                <option value="folk">Folk modern</option>
+                <option value="pop">Pop Crăciun</option>
+                <option value="acustic">Acustic</option>
+                <option value="electro">Electro-folk</option>
+              </select>
+            </label>
+            <label class="select-field">Tempou
+              <select id="remix-tempo">
+                <option value="82">Lent</option>
+                <option value="106" selected>Mediu</option>
+                <option value="128">Rapid</option>
+              </select>
+            </label>
+          </div>
+          <button class="generate-button" type="submit"><span>✦</span> Creează remixul</button>
+        </form>
+        <section class="result hidden" id="remix-result">
+          <div class="result-header"><div><span class="result-kicker">Remix creat</span><h2 id="remix-title"></h2></div></div>
+          <div class="player">
+            <button class="play-button" id="remix-play-button" aria-label="Redă remixul">▶</button>
+            <div class="track"><div class="track-meta"><b id="remix-track-title"></b><span id="remix-track-style"></span></div><div class="progress"><span id="remix-progress"></span></div></div>
+          </div>
+          <article class="lyrics" id="remix-output"></article>
+          <div class="result-actions"><button class="secondary-button" id="save-remix-button">☆ Salvează</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="library-view">
+        <div class="hero compact"><span class="eyebrow">COLECȚIA TA</span><h1>Biblioteca mea</h1><p>Cântecele păstrate pe acest dispozitiv.</p></div>
+        <div class="library-grid" id="library-grid"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
