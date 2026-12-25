@@ -4,6 +4,8 @@ const state = {
   currentSong: null,
   audioTimer: null,
   remixTimer: null,
+  remixAudioUrl: null,
+  remixAudioContext: null,
 };
 
 const words = {
@@ -136,6 +138,61 @@ function synthesize(song, playButton, progressSelector, durationSelector, timerK
   };
 }
 
+function setupRemixAudio(file) {
+  const audio = $("#remix-audio-element");
+  if (!file) {
+    if (state.remixAudioUrl) URL.revokeObjectURL(state.remixAudioUrl);
+    state.remixAudioUrl = null;
+    audio.removeAttribute("src");
+    audio.load();
+    return;
+  }
+  if (state.remixAudioUrl) URL.revokeObjectURL(state.remixAudioUrl);
+  state.remixAudioUrl = URL.createObjectURL(file);
+  audio.src = state.remixAudioUrl;
+  audio.load();
+}
+
+function adaptAudioToLyrics(audio, lyrics, style, tempo) {
+  const text = lyrics.toLowerCase();
+  let emotionRate = 1;
+  if (/\b(dor|trist|melancol|rece|lacrim)/.test(text)) emotionRate = 0.92;
+  if (/\b(vesel|bucur|hai|lumin|fericit|dans)/.test(text)) emotionRate = 1.08;
+
+  const styleRate = { folk: 0.98, pop: 1.06, acustic: 0.94, electro: 1.12 }[style] || 1;
+  const tempoRate = Number(tempo) / 106;
+  audio.playbackRate = Math.max(0.75, Math.min(1.25, styleRate * tempoRate * emotionRate));
+  audio.preservePitch = false;
+  audio.mozPreservesPitch = false;
+  audio.webkitPreservesPitch = false;
+  audio.playbackRate = Math.max(0.75, Math.min(1.25, styleRate * tempoRate * emotionRate));
+}
+
+function playRemixAudio() {
+  const button = $("#remix-play-button");
+  const audio = $("#remix-audio-element");
+  if (!state.remixAudioUrl) {
+    synthesize(state.currentRemix, button, "#remix-progress", null, "remixTimer");
+    return;
+  }
+
+  if (!audio.paused) {
+    audio.pause();
+    button.textContent = "▶";
+    return;
+  }
+  adaptAudioToLyrics(audio, state.currentRemix.lyrics, state.currentRemix.style, state.currentRemix.tempo);
+  audio.play().then(() => { button.textContent = "Ⅱ"; }).catch(() => showToast("Browserul nu a putut reda acest fișier"));
+  audio.onended = () => {
+    button.textContent = "▶";
+    $("#remix-progress").style.width = "0";
+  };
+  audio.ontimeupdate = () => {
+    const progress = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+    $("#remix-progress").style.width = `${progress}%`;
+  };
+}
+
 $("#description").addEventListener("input", (event) => {
   $("#char-count").textContent = event.target.value.length;
 });
@@ -166,6 +223,11 @@ $("#open-remix-button").addEventListener("click", () => {
 });
 $("#play-button").addEventListener("click", () => synthesize(state.currentSong, $("#play-button"), "#progress-fill", "#duration", "audioTimer"));
 
+$("#remix-audio").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  $("#audio-file-name").textContent = file ? file.name : "Încarcă MP3, WAV, M4A sau alt fișier audio";
+});
+
 $("#remix-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const button = event.submitter;
@@ -176,18 +238,19 @@ $("#remix-form").addEventListener("submit", (event) => {
     const tempo = $("#remix-tempo").value;
     const cleanLines = original.split("\n").filter((line) => line.trim()).slice(0, 24);
     const lyrics = cleanLines.map((line, index) => index % 4 === 3 ? `${line}\nDă-i viață, remix, cu ritm și lumină!` : line).join("\n");
-    const song = { id: crypto.randomUUID(), title: "Remix de Crăciun", lyrics, style, type: `Remix • ${tempo} BPM`, description: original.slice(0, 120), createdAt: Date.now() };
+    const song = { id: crypto.randomUUID(), title: "Remix de Crăciun", lyrics, style, tempo, type: `Remix • ${tempo} BPM`, description: original.slice(0, 120), createdAt: Date.now() };
     $("#remix-title").textContent = song.title;
     $("#remix-track-title").textContent = song.title;
     $("#remix-track-style").textContent = `${style} • ${tempo} BPM`;
     $("#remix-output").textContent = lyrics;
     $("#remix-result").classList.remove("hidden");
     state.currentRemix = song;
+    setupRemixAudio($("#remix-audio").files[0]);
     setLoading(button, false);
   }, 650);
 });
 
-$("#remix-play-button").addEventListener("click", () => synthesize(state.currentRemix, $("#remix-play-button"), "#remix-progress", null, "remixTimer"));
+$("#remix-play-button").addEventListener("click", playRemixAudio);
 $("#save-remix-button").addEventListener("click", () => state.currentRemix && saveSong(state.currentRemix));
 $("#library-grid").addEventListener("click", (event) => {
   const card = event.target.closest(".library-card");

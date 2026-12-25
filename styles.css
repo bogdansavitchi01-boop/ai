@@ -77,6 +77,12 @@ main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .field textarea:focus { border-color: #78917f; box-shadow: 0 0 0 3px rgba(31,77,52,.08); }
 .char-count { position: absolute; right: 12px; bottom: 10px; color: #9a9d95; font-size: 11px; }
 .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.upload-field { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 10px; margin-bottom: 18px; }
+.upload-field label { font-size: 13px; font-weight: 700; }
+.upload-field input { min-width: 0; font: 600 12px "DM Sans"; }
+.upload-field input::file-selector-button { height: 40px; margin-right: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: 700 12px "DM Sans"; cursor: pointer; }
+#audio-file-name { grid-column: 2; color: #858c84; font-size: 12px; }
+#remix-audio-element { display: none; }
 .select-field { display: flex; flex-direction: column; gap: 8px; }
 .select-field select {
   height: 48px;
@@ -140,4 +146,6 @@ main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
   .library-grid { grid-template-columns: 1fr; }
   .result-actions { flex-direction: column-reverse; }
   .secondary-button, .remix-button { width: 100%; }
+  .upload-field { grid-template-columns: 1fr; }
+  #audio-file-name { grid-column: 1; }
 }

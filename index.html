@@ -102,6 +102,11 @@
           <p>Pune versurile tale și alege o direcție nouă pentru armonie și ritm.</p>
         </div>
         <form class="generator-card" id="remix-form">
+          <div class="upload-field">
+            <label for="remix-audio">Cântec / pozitiv</label>
+            <input id="remix-audio" type="file" accept="audio/*" />
+            <span id="audio-file-name">Încarcă MP3, WAV, M4A sau alt fișier audio</span>
+          </div>
           <div class="field">
             <label for="remix-lyrics">Versuri</label>
             <textarea id="remix-lyrics" maxlength="1200" placeholder="Lipește aici versurile pe care vrei să le remixezi..." required></textarea>
@@ -127,6 +132,7 @@
         </form>
         <section class="result hidden" id="remix-result">
           <div class="result-header"><div><span class="result-kicker">Remix creat</span><h2 id="remix-title"></h2></div></div>
+          <audio id="remix-audio-element" preload="metadata"></audio>
           <div class="player">
             <button class="play-button" id="remix-play-button" aria-label="Redă remixul">▶</button>
             <div class="track"><div class="track-meta"><b id="remix-track-title"></b><span id="remix-track-style"></span></div><div class="progress"><span id="remix-progress"></span></div></div>
